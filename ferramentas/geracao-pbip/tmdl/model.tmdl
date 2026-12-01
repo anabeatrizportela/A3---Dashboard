@@ -1,0 +1,29 @@
+model Model
+	culture: pt-BR
+	defaultPowerBIDataSourceVersion: powerBI_V3
+	sourceQueryCulture: pt-BR
+	valueFilterBehavior: independent
+	dataAccessOptions
+		legacyRedirects
+		returnErrorValuesAsNull
+
+annotation __PBI_TimeIntelligenceEnabled = 1
+
+annotation PBI_QueryOrder = ["seg_dashboard seg_aisp","seg_dashboard seg_cisp","seg_dashboard seg_categoria_ocorrencia","seg_dashboard seg_cisp_municipio","seg_dashboard seg_municipio","seg_dashboard seg_periodo","seg_dashboard seg_regiao","seg_dashboard seg_ocorrencia_mensal","seg_dashboard seg_registro_mensal","seg_dashboard seg_risp","seg_dashboard seg_tipo_ocorrencia"]
+
+ref table 'seg_dashboard seg_aisp'
+ref table 'seg_dashboard seg_cisp'
+ref table 'seg_dashboard seg_categoria_ocorrencia'
+ref table 'seg_dashboard seg_cisp_municipio'
+ref table 'seg_dashboard seg_municipio'
+ref table 'seg_dashboard seg_periodo'
+ref table 'seg_dashboard seg_regiao'
+ref table 'seg_dashboard seg_ocorrencia_mensal'
+ref table 'seg_dashboard seg_registro_mensal'
+ref table 'seg_dashboard seg_risp'
+ref table 'seg_dashboard seg_tipo_ocorrencia'
+ref table DateTableTemplate_ea3425f3-3657-4919-8027-e374d0d5751c
+ref table LocalDateTable_8fa14070-163e-408e-ab63-c25d85fd06ff
+
+ref cultureInfo pt-BR
+
