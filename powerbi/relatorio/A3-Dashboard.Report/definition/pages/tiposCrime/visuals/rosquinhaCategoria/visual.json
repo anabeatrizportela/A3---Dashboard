@@ -42,11 +42,11 @@
                       "Entity": "seg_ocorrencia_mensal"
                     }
                   },
-                  "Property": "Ocorrencias"
+                  "Property": "Ocorrencias por categoria"
                 }
               },
-              "queryRef": "seg_ocorrencia_mensal.Ocorrencias",
-              "nativeQueryRef": "Ocorrencias",
+              "queryRef": "seg_ocorrencia_mensal.Ocorrencias por categoria",
+              "nativeQueryRef": "Ocorrencias por categoria",
               "displayName": "Ocorrências"
             }
           ]

@@ -51,8 +51,17 @@ Marcados como agregados:
 | Tipo | Composição |
 | --- | --- |
 | `letalidade_violenta` | `hom_doloso` + `lesao_corp_morte` + `latrocinio` + `hom_por_interv_policial` + `feminicidio` |
-| `total_furtos` | os 6 tipos de furto da categoria |
+| `total_furtos` | os 6 tipos de furto da categoria (ver ressalva abaixo) |
 | `apreensao_drogas` | marcado **só se o dado confirmar** — a migração compara o total com `posse_drogas` + `trafico_drogas` + `apreensao_drogas_sem_autor` e decide pelo resultado, em vez de assumir |
+
+**Ressalva: a soma dos tipos não fecha com o agregado em duas categorias.**
+
+| Categoria | Indicador oficial (agregado) | Soma dos tipos com `N` | Por quê |
+| --- | --- | --- | --- |
+| Letalidade violenta | 3.892 | 3.911 | A categoria também guarda `pol_civis_mortos_serv` (6) e `pol_militares_mortos_serv` (13), que o ISP não conta em `letalidade_violenta` |
+| Furtos | 187.984 | 188.546 | Os 6 tipos de furto somam 562 a mais que o `total_furtos` publicado pelo ISP. A diferença vem da fonte |
+
+Por isso, gráfico com eixo = **categoria** usa a medida `[Ocorrências por categoria]`: categoria com agregado mostra o agregado (o mesmo número do cartão de KPI), e as demais somam os tipos. Gráfico com eixo = **tipo** continua com `[Ocorrências]`. O teste 1.3 de `sql/qa/qa_01_totais_2025.sql` confere essa regra.
 
 A categoria **Atividade policial** (prisão em flagrante, mandado, recuperação de veículo) não é agregado, mas também não é crime: mede produção da polícia. Fica fora da medida base `[Ocorrências]` e tem medidas próprias.
 

@@ -17,6 +17,24 @@ table seg_ocorrencia_mensal
 		displayFolder: 00 Base
 		lineageTag: e339ec27-e0ee-491d-95cc-de2f3f7b8e1f
 
+	measure 'Ocorrencias por categoria' =
+			SUMX (
+				FILTER (
+					VALUES ( seg_categoria_ocorrencia[CAOC_NM_CATEGORIA] ),
+					seg_categoria_ocorrencia[CAOC_NM_CATEGORIA] <> "Atividade policial"
+				),
+				VAR QtAgregado =
+					CALCULATE (
+						[_Ocorrencias brutas],
+						KEEPFILTERS ( seg_tipo_ocorrencia[TIOC_FL_AGREGADO] = "S" )
+					)
+				RETURN
+					IF ( NOT ISBLANK ( QtAgregado ), QtAgregado, [Ocorrencias] )
+			)
+		formatString: #,0
+		displayFolder: 00 Base
+		lineageTag: 67a8b1e8-1b7a-4ec8-b481-9ae6f35d77b6
+
 	measure 'Atividade policial' =
 			CALCULATE (
 				[_Ocorrencias brutas],

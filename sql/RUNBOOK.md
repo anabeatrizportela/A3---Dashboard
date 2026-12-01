@@ -51,7 +51,7 @@ Qualquer `FALHOU` significa que as medidas DAX vão mostrar número errado. Corr
 | --- | --- |
 | 1.1 Totais por indicador | letalidade 3.892 · homicídio doloso 2.844 · MDIP 800 · feminicídio 105 · estupro 5.867 · furtos 187.984 · estelionato 146.981 |
 | 1.2 Total de BOs | 965.208 |
-| 1.3 Categoria sem agregados | Letalidade 3.892 · Roubos 98.459 · Furtos 187.984 |
+| 1.3 Categoria = indicador oficial | Letalidade 3.892 · Roubos 98.459 · Furtos 187.984 (a soma dos tipos dá 3.911 e 188.546; ver `docs/MODELO_DE_DADOS.md`) |
 | 1.4 CVLI com feminicídio | 3.092 (e **não** 2.987) |
 | 1.5 Agregado = soma das partes | igualdade entre `letalidade_violenta` e os 5 tipos |
 | 1.6 Letalidade por região | 3.892 com filtro de sede · 4.075 sem (diferença de 183) |

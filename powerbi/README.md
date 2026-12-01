@@ -25,7 +25,7 @@ A dashboard já montada está em `relatorio/`, como projeto do Power BI (`.pbip`
 3. `Página Inicial` → `Atualizar`. O projeto abre sem dados: eles vêm do banco de cada um, não do repositório. Se o Power BI pedir credencial, usar a aba `Banco de dados` com o usuário do MySQL.
 4. Ao mudar algo, salvar com `Ctrl+S` e fazer commit da pasta `relatorio/`. A pasta `.pbi/` que o Power BI cria lá dentro (cache de dados e preferências locais) fica fora do git.
 
-No projeto as tabelas já estão com o nome curto (`seg_ocorrencia_mensal`), as 52 medidas de `dax/` estão nas pastas de exibição, a `seg_periodo` está marcada como tabela de datas e o tema está aplicado. Os passos abaixo continuam valendo para quem quiser montar do zero ou entender o que o projeto faz.
+No projeto as tabelas já estão com o nome curto (`seg_ocorrencia_mensal`), as 53 medidas de `dax/` estão nas pastas de exibição, a `seg_periodo` está marcada como tabela de datas e o tema está aplicado. Os passos abaixo continuam valendo para quem quiser montar do zero ou entender o que o projeto faz.
 
 ## Antes de começar
 
@@ -79,7 +79,8 @@ Depois de criar:
 | Visual | Medida |
 | --- | --- |
 | Cartão de KPI do topo | `10_kpis.dax` — ignora o segmentador de categoria de propósito |
-| Barras por categoria, árvore de decomposição, matriz de tipos | `[Ocorrências]` de `00_base.dax` — obedece aos segmentadores |
+| Barras ou rosca por categoria | `[Ocorrências por categoria]` de `00_base.dax` — mostra o mesmo total dos cartões (Letalidade 3.892, Furtos 187.984) |
+| Barras por tipo, árvore de decomposição, matriz de tipos | `[Ocorrências]` de `00_base.dax` — obedece aos segmentadores |
 | Eixo = delegacia, AISP ou RISP | qualquer medida normal |
 | Eixo = município ou região, e o mapa | as medidas `(por sede)` de `30_territorio.dax` |
 | Página 4, produção da polícia | `[Atividade policial]` e as medidas de `apf`/`cmp`/recuperação |

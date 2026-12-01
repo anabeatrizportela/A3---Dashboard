@@ -48,6 +48,40 @@ CALCULATE (
 
 
 // -------------------------------------------------------------------------
+// [Ocorrencias por categoria] - medida dos graficos com eixo = categoria
+//
+// Em duas categorias a soma dos tipos NAO bate com o indicador oficial do
+// ISP (o tipo agregado):
+//   - Letalidade violenta: 3.911 x 3.892. A categoria tambem guarda
+//     pol_civis_mortos_serv (6) e pol_militares_mortos_serv (13), que o ISP
+//     nao conta dentro de letalidade_violenta.
+//   - Furtos: 188.546 x 187.984. Os 6 tipos de furto somam 562 a mais que o
+//     total_furtos publicado pelo proprio ISP (diferenca da fonte).
+// Para o grafico mostrar o MESMO numero dos cartoes de KPI, cada categoria
+// que tem tipo agregado usa o agregado; as demais somam os tipos com a
+// regra de [Ocorrencias]. Se o usuario filtrar tipos que excluem o
+// agregado, a categoria volta a somar os tipos filtrados.
+//
+// Nao usar com eixo = tipo de ocorrencia: ai vale [Ocorrencias].
+// Esperado em 2025: Letalidade 3.892, Furtos 187.984, Roubos 98.459.
+// -------------------------------------------------------------------------
+Ocorrencias por categoria =
+SUMX (
+	FILTER (
+		VALUES ( seg_categoria_ocorrencia[CAOC_NM_CATEGORIA] ),
+		seg_categoria_ocorrencia[CAOC_NM_CATEGORIA] <> "Atividade policial"
+	),
+	VAR QtAgregado =
+		CALCULATE (
+			[_Ocorrencias brutas],
+			KEEPFILTERS ( seg_tipo_ocorrencia[TIOC_FL_AGREGADO] = "S" )
+		)
+	RETURN
+		IF ( NOT ISBLANK ( QtAgregado ), QtAgregado, [Ocorrencias] )
+)
+
+
+// -------------------------------------------------------------------------
 // [Atividade policial] - o que [Ocorrencias] deixa de fora, de proposito
 //
 // Para a pagina 4, que mede producao da policia. Separada em medida propria

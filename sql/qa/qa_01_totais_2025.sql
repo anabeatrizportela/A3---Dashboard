@@ -53,15 +53,26 @@ SELECT
 FROM SEG_REGISTRO_MENSAL;
 
 -- --------------------------------------------------------------------------
--- QA 1.3 - Armadilha 1: categoria SEM agregados bate com o total real
--- Furtos deve dar 187.984 (e nao 376.530) e Letalidade 3.892 (e nao 7.803)
+-- QA 1.3 - Armadilha 1: total da categoria = indicador oficial do ISP
+-- Furtos deve dar 187.984 (e nao 376.530) e Letalidade 3.892 (e nao 7.803).
+-- Categoria com tipo agregado usa o agregado; sem agregado, soma os tipos.
+-- Mesma regra da medida [Ocorrencias por categoria] (powerbi/dax/00_base.dax).
+-- QT_SOMA_TIPOS e so informativo: em Letalidade da 3.911 (+19 policiais
+-- mortos em servico, fora do indicador oficial) e em Furtos 188.546 (+562,
+-- diferenca da propria fonte do ISP).
 -- --------------------------------------------------------------------------
 SELECT
-	'1.3 Categoria sem agregados'					AS DS_TESTE,
+	'1.3 Categoria = indicador oficial'				AS DS_TESTE,
 	C.CAOC_NM_CATEGORIA								AS NM_CATEGORIA,
 	ESPERADO.QT_ESPERADO							AS QT_ESPERADO,
-	SUM(O.OCME_QT_OCORRENCIA)						AS QT_APURADO,
-	CASE WHEN SUM(O.OCME_QT_OCORRENCIA) = ESPERADO.QT_ESPERADO
+	CASE WHEN MAX(T.TIOC_FL_AGREGADO) = 'S'
+		THEN SUM(CASE WHEN T.TIOC_FL_AGREGADO = 'S' THEN O.OCME_QT_OCORRENCIA ELSE 0 END)
+		ELSE SUM(O.OCME_QT_OCORRENCIA) END			AS QT_APURADO,
+	SUM(CASE WHEN T.TIOC_FL_AGREGADO = 'N'
+		THEN O.OCME_QT_OCORRENCIA ELSE 0 END)		AS QT_SOMA_TIPOS,
+	CASE WHEN (CASE WHEN MAX(T.TIOC_FL_AGREGADO) = 'S'
+			THEN SUM(CASE WHEN T.TIOC_FL_AGREGADO = 'S' THEN O.OCME_QT_OCORRENCIA ELSE 0 END)
+			ELSE SUM(O.OCME_QT_OCORRENCIA) END) = ESPERADO.QT_ESPERADO
 		THEN 'OK' ELSE 'FALHOU' END					AS DS_RESULTADO
 FROM SEG_OCORRENCIA_MENSAL O
 JOIN SEG_TIPO_OCORRENCIA       T ON T.TIOC_ID_TIPO_OCORRENCIA = O.TIOC_ID_TIPO_OCORRENCIA
@@ -71,7 +82,6 @@ JOIN (
 	SELECT 'Letalidade violenta',                   3892 UNION ALL
 	SELECT 'Roubos',                               98459
 ) ESPERADO ON ESPERADO.NM_CATEGORIA = C.CAOC_NM_CATEGORIA
-WHERE T.TIOC_FL_AGREGADO = 'N'
 GROUP BY C.CAOC_NM_CATEGORIA, ESPERADO.QT_ESPERADO
 ORDER BY C.CAOC_NM_CATEGORIA;
 
