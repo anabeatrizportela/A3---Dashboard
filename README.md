@@ -58,7 +58,7 @@ python -I scripts/gerar_populacao_ibge.py
 & $mysql -u root --default-character-set=utf8mb4 seg_dashboard -e "source sql/qa/qa_02_integridade_modelo.sql"
 ```
 
-Todo teste do passo 3 tem de devolver `OK`. Depois disso, abrir `powerbi/relatorio/A3-Dashboard.pbip` e clicar em **Atualizar** (detalhes em [COMO_RODAR.md](COMO_RODAR.md#13-abrir-a-dashboard)).
+Todo teste do passo 3 tem de devolver `OK`. Depois disso, abrir `powerbi/relatorio/A3-Dashboard.pbip` e clicar em **Atualizar** (detalhes em [COMO_RODAR.md](COMO_RODAR.md#10-abrir-a-dashboard)).
 
 ## Os números de referência de 2025
 
