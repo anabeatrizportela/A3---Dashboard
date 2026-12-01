@@ -15,7 +15,7 @@ O repo não tem código de dashboard ainda: traz um banco MySQL (XAMPP) já norm
 | `sql/01_TABELAS.sql` | Cria o banco `seg_dashboard` com 11 tabelas, PKs, FKs e índices |
 | `sql/02_CARGA.sql` | Insere 85.986 linhas de 2025 |
 | `dados/PLANILHA EXPLICADA.xlsx` | Uma aba por tabela + aba INDICE explicando colunas |
-| `docs/GUIA_DE_ACESSO.pdf` | Passo a passo XAMPP → Power BI, relacionamentos e 4 medidas DAX iniciais |
+| `docs/GUIA_DE_ACESSO.pdf` | Passo a passo XAMPP → Power BI, relacionamentos e 4 medidas DAX iniciais. Substituído por `COMO_RODAR.md` / `docs/COMO_RODAR.pdf` e removido do repositório |
 
 **Modelo (estrela com hierarquias):** o fato principal é `SEG_OCORRENCIA_MENSAL` (83.844 linhas = 137 delegacias × 12 meses × 51 tipos). Ele se liga a `SEG_REGISTRO_MENSAL` (delegacia × mês, com total de BOs) e daí às dimensões:
 
