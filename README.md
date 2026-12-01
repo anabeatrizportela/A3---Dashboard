@@ -6,8 +6,9 @@ Relatório Power BI sobre as ocorrências registradas pelas 137 delegacias do Ri
 
 | Quero… | Vá para |
 | --- | --- |
+| **Rodar o projeto do zero no meu computador** | **[COMO_RODAR.md](COMO_RODAR.md)** |
 | Entender o que a dashboard vai ser | [docs/PLANO_DASHBOARD.md](docs/PLANO_DASHBOARD.md) |
-| Subir o banco no meu computador | [sql/RUNBOOK.md](sql/RUNBOOK.md) |
+| Ver a ordem dos scripts SQL e o que cada teste confere | [sql/RUNBOOK.md](sql/RUNBOOK.md) |
 | Entender o modelo e as correções | [docs/MODELO_DE_DADOS.md](docs/MODELO_DE_DADOS.md) |
 | Montar o relatório no Power BI | [powerbi/README.md](powerbi/README.md) |
 | Ver o significado de cada coluna | `dados/PLANILHA EXPLICADA.xlsx` |
@@ -16,9 +17,11 @@ Relatório Power BI sobre as ocorrências registradas pelas 137 delegacias do Ri
 
 ```
 .
+├── COMO_RODAR.md passo a passo para rodar o projeto do zero
 ├── dados/        planilha explicada (uma aba por tabela)
-├── docs/         plano da dashboard, modelo de dados, guia original em PDF
-├── powerbi/      medidas DAX (por camada) e tema visual JSON
+├── docs/         plano da dashboard, modelo de dados, pré-projeto, guia de instalação em PDF
+├── ferramentas/  registro do script usado uma vez para gerar o .pbip (fora do uso normal)
+├── powerbi/      dashboard (.pbip), medidas DAX (por camada) e tema visual JSON
 ├── scripts/      geração do seed de população a partir da API do IBGE
 └── sql/
     ├── 01_TABELAS.sql       schema
@@ -34,22 +37,28 @@ O arquivo `.pbix` **não** é versionado: é binário, não dá diff e dois inte
 
 ## Caminho rápido
 
-```bash
-# 1. banco
-mysql -u root < sql/01_TABELAS.sql
-mysql -u root seg_dashboard < sql/02_CARGA.sql
-for f in sql/migrations/03_*.sql; do mysql -u root seg_dashboard < "$f"; done
+Para quem já tem XAMPP, Python, o Connector/NET 8.0.28 e o Power BI instalados. Se não tem, siga o [COMO_RODAR.md](COMO_RODAR.md).
 
-# 2. população (opcional, só para as taxas por 100 mil)
-python3 -I scripts/gerar_populacao_ibge.py
-mysql -u root seg_dashboard < sql/seed/04_POPULACAO_IBGE.sql
+No PowerShell (terminal do VS Code), dentro da pasta do projeto e com o MySQL ligado no XAMPP:
+
+```powershell
+$mysql = "C:\xampp\mysql\bin\mysql.exe"
+
+# 1. banco
+& $mysql -u root --default-character-set=utf8mb4 -e "source sql/01_TABELAS.sql"
+& $mysql -u root --default-character-set=utf8mb4 -e "source sql/02_CARGA.sql"
+Get-ChildItem sql/migrations/03_*.sql | Sort-Object Name | ForEach-Object { & $mysql -u root --default-character-set=utf8mb4 seg_dashboard -e "source sql/migrations/$($_.Name)" }
+
+# 2. população (o arquivo não fica no repositório, é gerado pela API do IBGE)
+python -I scripts/gerar_populacao_ibge.py
+& $mysql -u root --default-character-set=utf8mb4 seg_dashboard -e "source sql/seed/04_POPULACAO_IBGE.sql"
 
 # 3. conferência
-mysql -u root seg_dashboard < sql/qa/qa_01_totais_2025.sql
-mysql -u root seg_dashboard < sql/qa/qa_02_integridade_modelo.sql
+& $mysql -u root --default-character-set=utf8mb4 seg_dashboard -e "source sql/qa/qa_01_totais_2025.sql"
+& $mysql -u root --default-character-set=utf8mb4 seg_dashboard -e "source sql/qa/qa_02_integridade_modelo.sql"
 ```
 
-Todo teste do passo 3 tem de devolver `OK`. Depois disso, seguir [powerbi/README.md](powerbi/README.md).
+Todo teste do passo 3 tem de devolver `OK`. Depois disso, abrir `powerbi/relatorio/A3-Dashboard.pbip` e clicar em **Atualizar** (detalhes em [COMO_RODAR.md](COMO_RODAR.md#13-abrir-a-dashboard)).
 
 ## Os números de referência de 2025
 
